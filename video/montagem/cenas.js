@@ -332,8 +332,8 @@ const SC = [
         g.fill();
       }
       g.globalAlpha = 1;
-      tit('Salvem o', 110, 500, t, { tam: 190, vel: 22 });
-      if (t > 0.4) tit('Corinthians', 110, 660, t - 0.4, { tam: 190, vel: 22 });
+      tit('Atacantes do', 110, 500, t, { tam: 190, vel: 22 });
+      if (t > 0.55) tit('Corinthians', 110, 660, t - 0.55, { tam: 190, vel: 22 });
       tx('Os bastidores: dos dados ao jogo', 116, 750, { t: 44, p: 400, cor: '#cfcec9', a: S((t - 1) / 0.5) });
     },
   },
@@ -1340,7 +1340,7 @@ const SC = [
     cap: '',
     f: async (t, m, d) => {
       fundo();
-      tx('Salvem o Corinthians', 960, 300, { t: 150, p: 400, fam: 'Jersey', al: 'center', a: S(t / 0.4) });
+      tx('Atacantes do Corinthians', 960, 300, { t: 150, p: 400, fam: 'Jersey', al: 'center', a: S(t / 0.4) });
       const Ls = [
         'Dados: Meu Timão, Brasileirao_Dataset (CC BY 4.0), Wikipédia e Wikidata',
         'Gols: Goal, Trivela, Gazeta Esportiva, Lance!, Jornal de Brasília, Itatiaia e Acervo Santista',
