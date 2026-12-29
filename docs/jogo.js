@@ -526,6 +526,7 @@
     foco = null;
     P.cel = null;
     if (nFase() && HIST[fase].cena && ctl !== 'toque') abreCena(HIST[fase].cena);
+    if (nFase()) elenco();
     sPre = -9;
     Object.assign(tec, { x: 0, y: 1, f: 0, ef: 0, on: false, usa: !DEDO });
     eixo = 0;
@@ -894,6 +895,24 @@
     $('vivo').textContent = t + ' ' + s;
   }
   /* depois do gol: comemoração do jogador (nas fases, a daquele dia quando se sabe qual foi) */
+  const RESERVAS = [
+    [10, '1c181'],
+    [31, '3c175'],
+    [21, '3r176'],
+    [27, '2c184'],
+    [6, '2t180'],
+  ];
+  /* todo mundo que vai aparecer na fase, da jogada à comemoração, fica pronto antes de a bola rolar. Sem isso, cada um era montado na hora de entrar na tela, e a imagem engasgava */
+  function elenco() {
+    const f = fest(),
+      A = lc ? lc.A.map((a) => a.chave) : C ? [...atoresCena().map((a) => a.chave), `c:${kit()}#${C.d.de[1]}#${APAR()}`] : [],
+      n = A.filter((a) => a[0] === 'c').length;
+    Cena.prepara([
+      golChave(),
+      ...A,
+      ...(f.res ? RESERVAS.slice(0, 10 - (f.esperam ? Math.min(3, n) : n)).map(([k, a]) => `r:${f.res}#${k}#${a}`) : []),
+    ]);
+  }
   const fest = () => (nFase() && HIST[fase].festa) || Regras.FESTA[jd.n] || { id: 'vibra' };
   /* aparência de quem lança nas fases com movimento, lida no vídeo */
   const APAR = () => ({ Elias: '3b173', Matheuzinho: '2t174L', Companheiro: '4r178' })[C.d.de[0]] || '2t176';
@@ -985,27 +1004,19 @@
       }));
     if (f.res && f.esperam) A = A.slice(0, 3);
     if (f.res)
-      [
-        [10, '1c181'],
-        [31, '3c175'],
-        [21, '3r176'],
-        [27, '2c184'],
-        [6, '2t180'],
-      ]
-        .slice(0, 10 - A.length)
-        .forEach(([n, a], i) => {
-          const r = c.fimP,
-            s = f.rota ? Math.sign(r[0]) : l;
-          A.push({
-            chave: `r:${f.res}#${n}#${a}`,
-            res: 1,
-            p: f.rota ? [r[0] + s * (7 + i * 1.4), r[1] + 1.5 + i * 1.3] : [r[0] + s * (9 + i * 1.3), r[1] - 3 + i * 1.5],
-            s: 3,
-            f: i * 0.7,
-            ang: -s * 1.5,
-            alt: +a.slice(2) / 100,
-          });
+      RESERVAS.slice(0, 10 - A.length).forEach(([n, a], i) => {
+        const r = c.fimP,
+          s = f.rota ? Math.sign(r[0]) : l;
+        A.push({
+          chave: `r:${f.res}#${n}#${a}`,
+          res: 1,
+          p: f.rota ? [r[0] + s * (7 + i * 1.4), r[1] + 1.5 + i * 1.3] : [r[0] + s * (9 + i * 1.3), r[1] - 3 + i * 1.5],
+          s: 3,
+          f: i * 0.7,
+          ang: -s * 1.5,
+          alt: +a.slice(2) / 100,
         });
+      });
     c.T = A.map((a, i) => ({ ...a, p: [...a.p], v: [0, 0], w: 0, i, n: A.length }));
     ensaia(c);
     Som.gol();
@@ -1539,7 +1550,13 @@
       te += dt * RITMO();
       if (cenaS() >= passeDe().s - 0.01) lanca(true);
     } else
-      te += dt * (lan && lan.res && est === 'chega' && passeDe()?.alto < 2 ? 0.5 : segue_() && est === 'corre' ? C.ritmo : 1);
+      te +=
+        dt *
+        (lan && lan.res && est === 'chega' && passeDe()?.alto < 2
+          ? 0.9 - 0.45 * lan.k
+          : segue_() && est === 'corre'
+            ? C.ritmo
+            : 1);
     if (lan) lan.k = lim(lan.k + (lan.res ? -dt * 1.6 : dt * 2.4), 0, 1);
     if (est === 'chega') {
       if (lc) {

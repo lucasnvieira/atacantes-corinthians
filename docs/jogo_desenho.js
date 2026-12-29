@@ -3171,8 +3171,55 @@ const Cena = (() => {
     quali = lim(n, 0, 3);
     if (fios) fios.count = (fios.total * [1, 0.6, 0.35, 0.2][quali]) | 0;
   }
-  const feitas = new Set();
-  let espera = false;
+  const feitas = new Set(),
+    quentes = new Set();
+  let espera = false,
+    fila = [];
+  /* deixa pronto o que ainda vai entrar em cena: monta os jogadores e desenha tudo uma vez, sem mostrar, para a placa de vídeo receber malhas, texturas e sombras antes da jogada */
+  function prepara(L) {
+    fila = [...new Set(L)].filter((n) => !bonecos[n]);
+  }
+  /* material da sombra separado por tipo de malha: com um só para todas, a placa de vídeo recebia um programa novo no meio do lance */
+  const SOMB = {};
+  function sombras(o) {
+    if (!o.isMesh || o.isInstancedMesh || o.customDepthMaterial || Array.isArray(o.material)) return;
+    o.customDepthMaterial = SOMB[(o.isSkinnedMesh ? 'p' : 'm') + (o.material.map ? 1 : 0)] ||= new THREE.MeshDepthMaterial({
+      depthPacking: THREE.RGBADepthPacking,
+    });
+  }
+  function aquece() {
+    if (!fila.length && quentes.has(era)) return;
+    quentes.add(era);
+    const novos = fila.map(boneco);
+    fila = [];
+    const V = [],
+      F = [],
+      poe = (o) => {
+        V.push([o, o.visible]);
+        o.visible = true;
+      };
+    for (const n in bonecos) if (!novos.includes(bonecos[n])) V.push([bonecos[n].g, bonecos[n].g.visible]);
+    novos.forEach((b) => poe(b.g));
+    if (papel) poe(papel);
+    poe(band);
+    cena.traverse((o) => {
+      sombras(o);
+      if (o.isSprite) poe(o);
+    });
+    cena.traverseVisible((o) => {
+      if ((o.isMesh || o.isSprite) && o.frustumCulled) {
+        F.push(o);
+        o.frustumCulled = false;
+      }
+    });
+    const a = ren.shadowMap.autoUpdate;
+    ren.shadowMap.autoUpdate = true;
+    ren.render(cena, cam3);
+    ren.shadowMap.autoUpdate = a;
+    for (const o of F) o.frustumCulled = true;
+    for (const [o, v] of V) o.visible = v;
+    novos.forEach((b) => (b.g.visible = false));
+  }
   function desenha(f) {
     if (espera) return;
     uT.value = f.t || 0;
@@ -3252,6 +3299,7 @@ const Cena = (() => {
       ren.setRenderTarget(null);
       return;
     }
+    aquece();
     ren.render(cena, cam3);
     ren.setRenderTarget(null);
     ren.render(cenaF, camF);
@@ -3275,6 +3323,7 @@ const Cena = (() => {
     noChao,
     epoca,
     desenha,
+    prepara,
     get espera() {
       return espera;
     },

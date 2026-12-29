@@ -1117,7 +1117,7 @@ const SC = [
       const mk = MARCA5[5],
         T1 = m('h2b'),
         ct = t < T1 ? (t * (mk.voo + 1.4)) / T1 : mk.festa + 0.4 + (t - T1);
-      await clip('r20_5', ct, 0, 0, W, H, {});
+      await (t < T1 ? clip('r20_5v', t + 0.004, 0, 0, W, H, {}) : clip('r20_5', ct, 0, 0, W, H, {}));
       vinheta();
       tarja('Guerrero, 2012', '1 a 0 no Chelsea, final do Mundial', t - 0.2, { sai: 4 });
       const e = S((t - 0.6) / 0.4) * (1 - S((ct - mk.mira - 0.2) / 0.4));

@@ -1044,7 +1044,7 @@ const Lances = (() => {
       kit: 'vasco',
       gol: ['Léo Jardim', '#f0643c', '1c188'],
       golpe: 'carrinhow',
-      lento: 0.6,
+      lento: 0.9,
       passe: { s: -0.94, txt: 'O toque de Yuri é seu', k: 0.6, alto: 1.15 },
       ini: -7.6,
       tv: -1,
