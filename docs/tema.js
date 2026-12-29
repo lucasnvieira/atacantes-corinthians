@@ -35,11 +35,32 @@
     escuro.addEventListener('change', mostra);
     new MutationObserver(mostra).observe(raiz, { attributes: true, attributeFilter: ['data-theme'] });
     mostra();
-    /* a troca de idioma mantém a parte da página em que a pessoa está */
-    const l = document.querySelector('.lingua'),
-      h = l.getAttribute('href');
-    l.addEventListener('click', () => {
-      l.setAttribute('href', h + location.hash);
-    });
+  });
+  /* links para outra parte da mesma página rolam até lá, e o endereço continua limpo */
+  const limpa = () => {
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  };
+  const vai = (e, suave) => {
+    e.scrollIntoView({ behavior: suave && !matchMedia('(prefers-reduced-motion:reduce)').matches ? 'smooth' : 'instant' });
+    if (!e.hasAttribute('tabindex')) {
+      e.tabIndex = -1;
+      e.style.outline = 'none';
+    }
+    e.focus({ preventScroll: true });
+  };
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (!a || ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+    const e = document.getElementById(a.getAttribute('href').slice(1));
+    if (e) {
+      ev.preventDefault();
+      vai(e, true);
+    }
+  });
+  /* quem chega por um link com # vai para a parte certa depois que os gráficos estão prontos */
+  addEventListener('load', () => {
+    const e = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (e) vai(e);
+    limpa();
   });
 }
