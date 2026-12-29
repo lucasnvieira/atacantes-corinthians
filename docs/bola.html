@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><title>A bola isolada</title><script src="tema.js"></script>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Laboratório da bola</title><script src="tema.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -26,7 +26,6 @@ p{margin:0 0 10px;max-width:62ch}main a{color:inherit;text-underline-offset:3px}
 .dados{padding:0 max(1.5vw,14px) 40px}.rola{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{font-weight:600;color:var(--soft);font-size:14px}td:nth-child(3){font-weight:700}
 .fora{color:var(--red);font-weight:700}.linha{display:flex;gap:8px;flex-wrap:wrap}
-textarea{width:100%;min-height:92px;font:13px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--fill);border:1px solid var(--rule);border-radius:4px;padding:8px}
 [hidden]{display:none!important}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.lado{border-left:0;border-top:1px solid var(--rule);grid-column:1;grid-row:2;position:static;max-height:none}.cena{position:sticky;top:0}#palco{height:44vh;min-height:260px}.barra{padding-block:8px}.barra label{margin-left:0}.cena{background:var(--bg);z-index:2}.dados{grid-row:3}}
 .ops{display:flex;align-items:center;gap:2px}.ops .lingua,.ops .tema{color:#c9c9c9;background:none;border:0;padding:0;min-width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font:600 15px/1 Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer;letter-spacing:0;transition:background .15s,color .15s}.ops .lingua:hover,.ops .tema:hover{color:#fff;background:#222}.ops :focus-visible{outline:2px solid #ff5265;outline-offset:2px}.tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}.tema .so-sol,.tema.sol .so-lua{display:none}.tema.sol .so-sol{display:block}.topo-nav .marca{margin-right:auto}@media(max-width:759px){.ops .lingua,.ops .tema{min-width:38px}}
@@ -35,17 +34,14 @@ textarea{width:100%;min-height:92px;font:13px/1.4 ui-monospace,monospace;color:v
 <main>
 <section class="cena" aria-label="Cena"><div id="palco"><canvas id="tela" role="img" aria-label="Campo com o gol e a bola"></canvas><canvas id="guia" aria-hidden="true"></canvas></div>
 <div class="barra"><button data-t="queda">Soltar de 2 m</button><button data-t="rampa">Rolar da rampa</button><button data-t="chute">Chutar</button><button id="vista">Ver de lado</button><label><input type="checkbox" id="lento">Câmera lenta</label></div></section>
-<section class="lado"><h1>A bola isolada</h1>
+<section class="lado"><h1>Laboratório da bola</h1>
 <p>Só a bola, o gol e a grama, com a mesma física do jogo. Cada controle muda uma coisa. A linha vermelha é o ajuste de agora, e a cinza é o anterior.</p>
-<div class="linha"><button id="hoje">Jogo de hoje</button><button id="antiga">Antes da rodada 1</button></div>
+<div class="linha"><button id="hoje">Jogo de hoje</button><button id="antiga">Grama antiga</button></div>
 <h2>Bola e grama</h2><div id="c1"></div>
 <h2>Chute</h2><div id="c2"></div></section>
 <section class="dados"><h2>O que as medidas dizem</h2>
 <div class="rola"><table><thead><tr><th>Medida</th><th>Jogo de hoje</th><th>Agora</th><th>Referência</th></tr></thead><tbody id="tab" aria-live="polite"></tbody></table></div>
-<p class="nota">Bola: <a href="https://www.theifab.com/laws/chapter/22/section/32">regra 2 do futebol</a>. Quique e rolagem: <a href="https://digitalhub.fifa.com/m/58aa765dd3e85f26/original/FIFA-natural-pitch-rating-system_EN.pdf">avaliação de gramados naturais da FIFA</a>. Velocidade: média de 95 km/h em chutes de peito de pé medidos por <a href="https://people.stfx.ca/smackenz/courses/HK474/Midterm/Nunome%202006%20Impact%20phase%20kinematics%20of%20instep%20kicking%20in%20soccer.pdf">Nunome e outros, 2006</a>. O gol tem 7,32 por 2,44 m, e o pênalti é batido a 11 m.</p>
-<h2>Rodadas guardadas</h2><div class="linha"><button id="guarda">Guardar este ajuste</button><button id="copia" hidden>Copiar tudo</button></div>
-<div class="rola"><table id="log" hidden><thead><tr><th>Nº</th><th>O que mudou</th><th>Quique</th><th>Rolagem</th><th>Chute</th><th></th></tr></thead><tbody></tbody></table></div>
-<textarea id="texto" hidden readonly aria-label="Ajustes guardados em texto"></textarea><p id="aviso" class="nota" role="status"></p></section>
+<p class="nota">Bola: <a href="https://www.theifab.com/laws/chapter/22/section/32">regra 2 do futebol</a>. Quique e rolagem: <a href="https://digitalhub.fifa.com/m/58aa765dd3e85f26/original/FIFA-natural-pitch-rating-system_EN.pdf">avaliação de gramados naturais da FIFA</a>. Velocidade: média de 95 km/h em chutes de peito de pé medidos por <a href="https://people.stfx.ca/smackenz/courses/HK474/Midterm/Nunome%202006%20Impact%20phase%20kinematics%20of%20instep%20kicking%20in%20soccer.pdf">Nunome e outros, 2006</a>. O gol tem 7,32 por 2,44 m, e o pênalti é batido a 11 m.</p></section>
 </main>
 <script src="three.min.js"></script><script src="dados.js"></script><script src="jogo_corpo.js"></script><script src="jogo_animes.js"></script><script src="jogo_mov.js"></script><script src="jogo_lances.js"></script><script src="jogo_regras.js"></script><script src="jogo_roupas.js"></script><script src="jogo_molde.js"></script><script src="jogo_desenho.js"></script><script src="bola.js"></script>
 </body></html>

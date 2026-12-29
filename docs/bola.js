@@ -27,7 +27,7 @@
     ['v', 'Giro para cima ou para baixo', -1, 1, 0.05, (v) => (v ? `${pc(v)}, ${v > 0 ? 'segura no ar' : 'faz cair'}` : pc(v))],
   ];
   const C0 = { z: 11, forca: 95, sobe: 11, dir: 0, l: 0, v: 0 },
-    GIRO = 11; // 100% = o efeito mais forte que um jogador do jogo consegue
+    GIRO = 10; // 100% = o efeito mais forte que um jogador do jogo consegue
   /* o controle do quique move as duas pontas juntas: queda lenta e queda forte */
   let P = { ...HOJE },
     C = { ...C0 },
@@ -402,61 +402,6 @@
     prepara(false);
     toca();
   };
-  /* rodadas guardadas neste navegador */
-  const CH = 'c9-bola';
-  let G = [];
-  try {
-    G = JSON.parse(localStorage.getItem(CH)) || [];
-  } catch (e) {}
-  const muda = (o) => {
-    const L = CB.filter(
-      ([k]) => Math.abs((k === 'quique' ? o.quiqueL : o[k]) - (k === 'quique' ? HOJE.quiqueL : HOJE[k])) > 1e-9,
-    ).map(
-      ([k, t, , , , f]) => `${t}: ${f(k === 'quique' ? HOJE.quiqueL : HOJE[k])} para ${f(k === 'quique' ? o.quiqueL : o[k])}`,
-    );
-    return L.length ? L.join('; ') : 'nada (jogo de hoje)';
-  };
-  function lista() {
-    const tb = $('log').tBodies[0];
-    $('log').hidden = $('copia').hidden = !G.length;
-    tb.innerHTML = G.map(
-      (g, i) =>
-        `<tr><td>${i + 1}</td><td>${muda(g.P)}</td><td>${n(g.m.quique)} m</td><td>${n(g.m.rola)} m</td><td>${g.m.c ? `${n(g.m.c.t)} s, desvio ${n(Math.abs(g.m.desvio))} m` : 'não chega'}</td><td><button data-u="${i}">Usar</button></td></tr>`,
-    ).join('');
-    for (const b of tb.querySelectorAll('button'))
-      b.onclick = () => {
-        C = { ...G[b.dataset.u].C };
-        usa(G[b.dataset.u].P);
-      };
-  }
-  $('guarda').onclick = () => {
-    G.push({ P: { ...P }, C: { ...C }, m: medidas(P, C) });
-    try {
-      localStorage.setItem(CH, JSON.stringify(G));
-    } catch (e) {}
-    lista();
-    $('aviso').textContent = 'Ajuste guardado.';
-  };
-  $('copia').onclick = async () => {
-    const s = G.map(
-      (g, i) =>
-        `${i + 1}. ${muda(g.P)} | quique ${n(g.m.quique)} m, rolagem ${n(g.m.rola)} m\n${JSON.stringify({ P: g.P, C: g.C })}`,
-    ).join('\n');
-    const x = $('texto');
-    x.value = s;
-    x.hidden = false;
-    let ok = false;
-    try {
-      await navigator.clipboard.writeText(s);
-      ok = true;
-    } catch (e) {
-      x.select();
-      try {
-        ok = document.execCommand('copy');
-      } catch (e) {}
-    }
-    $('aviso').textContent = ok ? 'Copiado. Cole na conversa para virar uma rodada do log.' : 'Selecione o texto acima e copie.';
-  };
   function mede() {
     const p = $('palco');
     W = p.clientWidth;
@@ -476,11 +421,9 @@
     $('palco').innerHTML =
       '<p style="color:#fff;padding:24px">Este navegador não conseguiu abrir a cena em 3D. As medidas abaixo continuam funcionando.</p>';
     mostra();
-    lista();
     return;
   }
   mostra();
-  lista();
   prepara(false);
   mede();
   new ResizeObserver(mede).observe($('palco'));

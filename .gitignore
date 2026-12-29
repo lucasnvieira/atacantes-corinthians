@@ -8,6 +8,7 @@ revisao/
 !docs/*.html
 !video/montagem/filme.html
 *.mp4
+!docs/ar_bola*.mp4
 *.wav
 *.npy
 *.npz

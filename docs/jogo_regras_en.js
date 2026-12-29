@@ -25,7 +25,7 @@ const Regras = (() => {
     gramaV: 0.1,
     ar: 1,
     curva: 1,
-    perde: 0.28,
+    perde: 0.04,
   });
   let B0 = { ...BOLA },
     R = 0.11,
@@ -42,7 +42,7 @@ const Regras = (() => {
     return 0.053 * ESC * B0.ar * (0.42 - 0.22 * t * t * (3 - 2 * t));
   };
   /* giro da bola: l = efeito de lado e v = efeito para cima (contragiro) ou para baixo, em m/s² a 25 m/s; n e f = balanço do chute sem giro (força e fase) */
-  const semGiro = () => ({ l: 0, v: 0, n: 0, f: 0 }); // o giro cai cerca de um quarto por segundo
+  const semGiro = () => ({ l: 0, v: 0, n: 0, f: 0 }); // o giro cai cerca de 4% por segundo: ajustado à medida em túnel de vento de Tuplin e outros (2012)
   const DEZ = [
     'Yuri Alberto',
     'Jô',
@@ -187,14 +187,8 @@ const Regras = (() => {
     }
     return q;
   }
-  function lance(gols, rnd, anterior, D) {
-    let f = [0, 1, 2, 3, 4, 5, 6][Math.floor(gols / 3)];
-    if (f === undefined) {
-      do f = Math.floor(rnd() * 7);
-      while (f === anterior);
-    }
-    return base(f, nivel(gols, D), rnd() < 0.5 ? -1 : 1, rnd);
-  }
+  /* o Desafio é só de pênaltis: a cada gol o goleiro melhora um pouco. Os outros chutes ficam no Treino e nas fases */
+  const lance = (gols, rnd, anterior, D) => base(0, nivel(gols, D), rnd() < 0.5 ? -1 : 1, rnd);
   const prazo = (j, d, D) => mix(5, 7, j.calma) * mix(1, 0.62, d) * D.tempo; // segundos para chutar
   /* bola que chega: posição no tempo t (o contato ideal é na metade de q.passa) */
   function chegada(q, t) {
@@ -270,7 +264,7 @@ const Regras = (() => {
       cava = forca < 0.45 && !cab,
       /* cavadinha leva contragiro e flutua; chute em curva cai um pouco no fim; chute forte e reto sai sem giro e balança */
       c = {
-        l: ef * mix(6.5, 11, j.curva) * (cab ? 0.3 : 1),
+        l: ef * mix(6, 10, j.curva) * (cab ? 0.3 : 1),
         v: cab ? -1 : cava ? mix(6, 3, lim((forca - 0.25) / 0.2, 0, 1)) : -3.2 * Math.abs(ef) - (forca < 0.75 ? 0.8 : 0),
         n: !cab && forca > 0.76 && Math.abs(ef) < 0.14 ? mix(2.4, 4.2, lim((forca - 0.76) / 0.16, 0, 1)) : 0,
         f: rnd() * 6.2832,
@@ -702,7 +696,7 @@ const Regras = (() => {
         }
       }
       const zb = (y) => -(FUNDO - lim(y / TRAVE, 0, 1)),
-        mola = (e, vv) => e * 340 - vv * 13; // rede: mola com amortecedor
+        mola = (e, vv) => (vv > 0 ? e * 70 - vv * 20 : e * 340 - vv * 13); // rede: segura a bola na ida e quase não devolve na volta, como barbante frouxo; vv positivo = bola voltando
       let e = 0,
         l = 0;
       if (this.dentro) {
@@ -717,7 +711,7 @@ const Regras = (() => {
         const ex = Math.abs(p[0]) - (MEIO - R);
         if (ex > 0) {
           const s = Math.sign(p[0]);
-          v[0] -= s * mola(ex, v[0] * s) * dt;
+          v[0] -= s * mola(ex, -v[0] * s) * dt;
           v[2] *= 1 - 4 * dt;
           if (ex > e) {
             e = ex;
@@ -726,7 +720,7 @@ const Regras = (() => {
         }
         const ey = p[1] - (TRAVE - R);
         if (ey > 0) {
-          v[1] -= mola(ey, v[1]) * dt;
+          v[1] -= mola(ey, -v[1]) * dt;
           v[2] *= 1 - 4 * dt;
           if (ey > e) {
             e = ey;
@@ -759,14 +753,14 @@ const Regras = (() => {
         const ex = MEIO + R - Math.abs(p[0]);
         if (ex > 0 && ex < 0.6 && p[1] < TRAVE) {
           const s = Math.sign(p[0]);
-          v[0] += s * mola(ex, -v[0] * s) * dt;
+          v[0] += s * mola(ex, v[0] * s) * dt;
           v[2] *= 1 - 5 * dt;
           e = ex;
           l = -2 * s;
         } else if (Math.abs(p[0]) < MEIO) {
           const ey = TRAVE + R - p[1];
           if (ey > 0 && ey < 0.6) {
-            v[1] += mola(ey, -v[1]) * dt;
+            v[1] += mola(ey, v[1]) * dt;
             v[2] *= 1 - 3 * dt;
             e = ey;
             l = -3;

@@ -19,6 +19,7 @@ Se o navegador já estiver instalado, use `CHROME=<caminho do executável>`.
 | Dá para jogar só com o teclado? | `teclas.js`, `cavada_teclado.js`, `modos.js` |
 | O lance corre inteiro, sem parar para mirar? | `lance_continuo.js` |
 | A mão do goleiro encontra a bola? | `defesa.js` |
+| Depois do gol, a rede segura a bola? | `rede_fisica.js docs/jogo_regras.js` |
 | Aparece número inválido, a camisa pisca, o desenho pesa? | `nan.js 1 2`, `pisca.js`, `peso.js 0` |
 | Sobra português na versão em inglês? O tema claro e o escuro funcionam? | `idiomas.js docs` e `jogo_en.js docs/index_en.html 0 2` |
 | A página pronta abre sem pedir nada a outros sites? | `pagina.js docs` |

@@ -99,7 +99,7 @@
           [-0.42, -0.26, 0.05],
           [-0.34, -0.45, 0.2],
         ].map(q2),
-      )}" class="outro"/><path d="${P(R)}" class="roda"/><path d="${P([o, q, m])}" class="braco${bom ? '' : ' ruim'}"/><circle cx="${o[0]}" cy="${o[1]}" r="8" class="junta"/><circle cx="${q[0]}" cy="${q[1]}" r="8" class="junta"/><circle cx="${m[0]}" cy="${m[1]}" r="11" class="mao"/><text x="${m[0] + 18}" y="${m[1] + 5}" class="tt">hand, always here</text><text x="${q[0] + (acima ? 0 : -20)}" y="${q[1] + (acima ? -26 : 32)}" class="tt" text-anchor="${acima ? 'middle' : 'end'}">cotovelo</text>`;
+      )}" class="outro"/><path d="${P(R)}" class="roda"/><path d="${P([o, q, m])}" class="braco${bom ? '' : ' ruim'}"/><circle cx="${o[0]}" cy="${o[1]}" r="8" class="junta"/><circle cx="${q[0]}" cy="${q[1]}" r="8" class="junta"/><circle cx="${m[0]}" cy="${m[1]}" r="11" class="mao"/><text x="${m[0] + 18}" y="${m[1] + 5}" class="tt">hand, always here</text><text x="${q[0] + (acima ? 0 : -20)}" y="${q[1] + (acima ? -26 : 32)}" class="tt" text-anchor="${acima ? 'middle' : 'end'}">elbow</text>`;
     $('tbraco').textContent = dentro
       ? 'The elbow went into the trunk.'
       : bom
