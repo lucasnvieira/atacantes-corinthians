@@ -1,0 +1,26 @@
+{
+ "rodada": "06_gol_do_yuri",
+ "apoio": [
+  {
+   "lance": "8",
+   "desliza_antes": 114,
+   "desliza": 0,
+   "depois": 0,
+   "folga": 9,
+   "atraso": 4
+  },
+  {
+   "lance": "p",
+   "desliza": 2,
+   "depois": 2,
+   "folga": 14.8,
+   "atraso": 4
+  }
+ ],
+ "juntas": "dentro dos limites",
+ "saltos": 0,
+ "pico": [
+  184,
+  348
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "rodada": "04b_tronco_fino",
+ "data": "2026-12-28",
+ "limites": {
+  "desliza": 10,
+  "folga": 15,
+  "quadro": 16.666666666666668,
+  "silhueta": [
+   74,
+   69,
+   69,
+   62
+  ]
+ },
+ "bola": {
+  "quique": 0.63,
+  "quiques": [
+   0.63,
+   0.23,
+   0.09
+  ],
+  "quique_ok": true,
+  "rola": 5.98,
+  "rola_s": 3.9,
+  "rola_ok": true,
+  "rola10": 24.58,
+  "reto": {
+   "s": 0.446,
+   "x": 0,
+   "y": 0.32,
+   "kmh": 84
+  },
+  "curva": {
+   "s": 0.45,
+   "x": 1.05,
+   "y": 0.32,
+   "kmh": 84
+  }
+ },
+ "apoio": [
+  {
+   "lance": "p",
+   "pe": "D",
+   "desliza": 2,
+   "depois": 2,
+   "folga": 14.8,
+   "atraso": 4,
+   "apoio_ok": true,
+   "contato_ok": true
+  },
+  {
+   "lance": "0",
+   "pe": "D",
+   "desliza": 115,
+   "depois": 1,
+   "folga": 8.6,
+   "atraso": 4,
+   "apoio_ok": false,
+   "contato_ok": true
+  },
+  {
+   "lance": "1",
+   "pe": "D",
+   "desliza": 107,
+   "depois": 1,
+   "folga": 8.6,
+   "atraso": 4,
+   "apoio_ok": false,
+   "contato_ok": true
+  },
+  {
+   "lance": "2",
+   "pe": "D",
+   "desliza": 313,
+   "depois": 1,
+   "folga": 8.3,
+   "atraso": 4,
+   "apoio_ok": false,
+   "contato_ok": true
+  },
+  {
+   "lance": "3",
+   "pe": "E",
+   "desliza": 31,
+   "depois": 5,
+   "folga": 4.6,
+   "atraso": 8,
+   "apoio_ok": false,
+   "contato_ok": true
+  },
+  {
+   "lance": "4",
+   "pe": "D",
+   "desliza": 433,
+   "depois": 2,
+   "folga": 8.7,
+   "atraso": 4,
+   "apoio_ok": false,
+   "contato_ok": true
+  },
+  {
+   "lance": "7",
+   "pe": "D",
+   "desliza": 441,
+   "depois": 9,
+   "folga": 12.7,
+   "atraso": 0,
+   "apoio_ok": false,
+   "contato_ok": true
+  },
+  {
+   "lance": "8",
+   "pe": "D",
+   "desliza": 113,
+   "depois": 1,
+   "folga": 9,
+   "atraso": 4,
+   "apoio_ok": false,
+   "contato_ok": true
+  },
+  {
+   "lance": "9",
+   "pe": "D",
+   "desliza": 859,
+   "depois": 10,
+   "folga": 29.2,
+   "atraso": null,
+   "apoio_ok": null,
+   "contato_ok": false
+  }
+ ],
+ "pico": null,
+ "silhueta": {
+  "momentos_ms": [
+   -290,
+   -130,
+   -10,
+   190
+  ],
+  "coincide": [
+   63,
+   58,
+   58,
+   60
+  ]
+ },
+ "obs": "bola reaproveitada da rodada 4; apoio refeito só no pênalti"
+}

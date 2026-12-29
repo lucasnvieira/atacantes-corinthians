@@ -1,0 +1,7 @@
+SELECT ?p ?pLabel ?nasc ?alt ?peLabel ?ini ?fim ?img (GROUP_CONCAT(DISTINCT ?posL;separator="|") AS ?pos) WHERE {
+ ?p p:P54 ?s. ?s ps:P54 wd:Q35933. ?p wdt:P569 ?nasc. FILTER(YEAR(?nasc)>=1960)
+ ?p wdt:P21 wd:Q6581097.
+ OPTIONAL{?s pq:P580 ?ini} OPTIONAL{?s pq:P582 ?fim} OPTIONAL{?p wdt:P2048 ?alt} OPTIONAL{?p wdt:P8006 ?pe} OPTIONAL{?p wdt:P18 ?img}
+ OPTIONAL{?p wdt:P413 ?po. ?po rdfs:label ?posL FILTER(LANG(?posL)="en")}
+ SERVICE wikibase:label{bd:serviceParam wikibase:language "pt,pt-br,en"}
+} GROUP BY ?p ?pLabel ?nasc ?alt ?peLabel ?ini ?fim ?img

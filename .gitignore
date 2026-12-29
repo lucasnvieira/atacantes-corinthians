@@ -1,0 +1,19 @@
+# base, páginas salvas e material de vídeo não entram no repositório
+bronze/
+saida/
+revisao/
+*.csv
+!rodadas/rodadas.csv
+*.html
+!docs/*.html
+!video/montagem/filme.html
+*.mp4
+*.wav
+*.npy
+*.npz
+makehuman/
+cmu-mocap/
+imagens/
+voz/
+node_modules/
+__pycache__/
