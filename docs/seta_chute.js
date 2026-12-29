@@ -1,6 +1,7 @@
 /* seta do pé até o gol, vista de trás e do alto, em escala (24 pontos por metro; a profundidade aparece reduzida).
+   ex e ey: ponto exato da entrada no gol, em metros, quando foi marcado por uma pessoa
    x e z: onde ele chutou, em metros; lado E, C ou D e altura b, m ou a: região do gol em que a bola entrou */
-window.setaChute = (el, [x, z, lado, alt], seq) => {
+window.setaChute = (el, [x, z, lado, alt, ex, ey], seq) => {
   const S = 24,
     K = 0.5,
     X = (a, c) => 380 + a * S,
@@ -11,8 +12,8 @@ window.setaChute = (el, [x, z, lado, alt], seq) => {
     i = 'ECD'.indexOf(lado),
     j = 'bma'.indexOf(alt),
     tem = i >= 0 && j >= 0 && lado && alt,
-    gx = tem ? (lx[i] + lx[i + 1]) / 2 : 0,
-    gy = tem ? (ly[j] + ly[j + 1]) / 2 : 1.2,
+    gx = ex !== undefined ? ex : tem ? (lx[i] + lx[i + 1]) / 2 : 0,
+    gy = ey !== undefined ? ey : tem ? (ly[j] + ly[j + 1]) / 2 : 1.2,
     d = Math.hypot(x - gx, z),
     ab = (Math.abs(Math.atan2(3.66 - x, z) - Math.atan2(-3.66 - x, z)) * 180) / Math.PI;
   const T = [...Array(25)].map((_, k) => {

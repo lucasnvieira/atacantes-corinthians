@@ -145,6 +145,7 @@ G = [
         g["lado"],
         g["altura"],
     ]
+    + ([float(g["gol_x"]), float(g["gol_y"])] if g.get("gol_x") else [])
     for g in sorted(le("yuri_gols.csv"), key=lambda g: (g["data"], sum(map(int, g["minuto"].split("+")))))
 ]
 j = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))

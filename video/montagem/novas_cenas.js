@@ -398,7 +398,7 @@ const SC3 = [
     f: async (t, m, d) => {
       fundo();
       if (!window.SQV) {
-        SQV = G87.map((q) => ({ q, T: setaChute(null, [q[8], q[9], q[10], q[11]], 1).T }));
+        SQV = G87.map((q) => ({ q, T: setaChute(null, q.slice(8), 1).T }));
       }
       const e = 1.95,
         X = (a) => 960 + a * 24 * e,

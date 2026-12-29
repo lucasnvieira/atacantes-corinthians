@@ -1,6 +1,6 @@
 const G87 = [
   ['2022-08-17', 'Copa do Brasil', 'Atlético-GO', 'C', '50', 'E', 0, 0, -8, 7, 'C', 'm'],
-  ['2022-08-17', 'Copa do Brasil', 'Atlético-GO', 'C', '56', 'C', 0, 0, -2.5, 4.5, 'E', 'b'],
+  ['2022-08-17', 'Copa do Brasil', 'Atlético-GO', 'C', '56', 'C', 0, 0, 2.2, 8.4, 'E', 'b', -1.24, 0.22],
   ['2022-08-17', 'Copa do Brasil', 'Atlético-GO', 'C', '72', 'D', 0, 0, 7, 9.5, 'E', 'm'],
   ['2022-09-04', 'Brasileirão', 'Internacional', 'C', '19', 'D', 0, 1, -0.5, 2, 'C', 'b'],
   ['2022-09-11', 'Brasileirão', 'São Paulo', 'F', '14', 'D', 0, 1, -2.5, 23.5, 'E', 'm'],
