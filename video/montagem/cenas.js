@@ -405,15 +405,21 @@ const SC = [
     cap: 'Os dados',
     f: async (t, m, d) => {
       fundo();
-      const n = t > d * 0.42 ? 49 : 12,
-        t1 = d * 0.4;
+      const t1 = 7.3;
       ret(140, 170, 900, 560, '#060607');
       g.strokeStyle = '#333';
       g.lineWidth = 2;
       g.strokeRect(140, 170, 900, 560);
-      const Ls = ['$ python coleta.py', 'lista de jogadores ... ok', 'perfil 1 ... ok', 'perfil 2 ... 403', 'bloqueado. parei.'];
+      const Ls = [
+        '$ python coleta.py',
+        'lista de jogadores ... ok',
+        'perfil 1 ... ok',
+        'perfil 2 ... 403',
+        'bloqueado. parei.',
+        'decisão: respeitar a regra',
+      ];
       Ls.forEach((s, i) => {
-        const e = t - 0.5 - i * 0.75;
+        const e = t - (i < 5 ? 0.5 + i * 0.75 : 5.6);
         if (e > 0)
           tx(s.slice(0, Math.floor(e * 40)), 180, 250 + i * 76, { t: 42, p: 400, cor: /403|bloq/.test(s) ? VE : '#d6d5d0' });
       });

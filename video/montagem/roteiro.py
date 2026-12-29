@@ -17,7 +17,7 @@ F = [
     ("c1", "Só que antes do gráfico bonito vem a parte chata. De onde sai o número?", 0.4),
     (
         "c2",
-        "A base foi o Meu Timão. No começo era pra ser um script, mas o site bloqueou. E aí não tem mágica: foi salvar os perfis na mão, um por um.",
+        "A base foi o Meu Timão. Dava pra fazer um script, mas o site barra esse tipo de coleta, e a escolha foi respeitar a regra. Como eram só quarenta e nove perfis, eles foram salvos na mão, um por um.",
         0.4,
     ),
     (
@@ -102,7 +102,11 @@ F = [
         "Cada leitura vira três números: o tempo, o lado e a distância até o gol. Esse aqui é o caminho do Memphis, no gol contra o Vasco.",
         0.5,
     ),
-    ("m4", "Quatro pontos... e uma curva que passa por todos eles. Como a leitura é no olho, a posição é aproximada.", 1.0),
+    (
+        "m4",
+        "Quatro pontos... e uma curva que passa por todos eles. Como a leitura é feita quadro a quadro, com as linhas do campo de referência, a posição é aproximada.",
+        1.0,
+    ),
     (
         "h2",
         "Mundial de dois mil e doze. Paulinho corta pro meio e abre no Danilo. Ele bate, desvia no Cahill, o Čech já tá no chão... e ela sobe, na medida, pro Guerrero.",
@@ -148,7 +152,7 @@ F = [
     ),
     (
         "o5",
-        "Porque abraço não é conta. É gente. Aí entraram gravações de duas pessoas de verdade se cumprimentando, e a conta ficou só com o ajuste final.",
+        "É que, num abraço, um corpo esconde o outro. O nome disso é oclusão: no vídeo, não dá pra ver onde cada braço termina. Aí entraram gravações de duas pessoas de verdade se cumprimentando, e a conta ficou só com o ajuste final.",
         0.8,
     ),
     ("pesc", "", 9.5),

@@ -185,7 +185,11 @@ class Conta(Scene):
         b = Dot(s.topo(*cur(TT[0])), 0.15, color=BR)
         s.add(b)
         s.r(Create(cv), MoveAlongPath(b, cv), t=2.4, rate_func=linear)
-        av = tx("posição aproximada, lida no olho", 28, CZ).move_to(V(-3.8, -2.35))
+        av = (
+            VGroup(tx("posição aproximada,", 28, CZ), tx("lida quadro a quadro", 28, CZ))
+            .arrange(DOWN, buff=0.14, aligned_edge=LEFT)
+            .move_to(V(-3.8, -2.45))
+        )
         s.r(FadeIn(av), *[x[0].animate.set_stroke(opacity=1, width=4) for x in D], t=0.7)
         s.ate("n1", d=-0.5)
         s.r(*[FadeOut(o) for o in s.mobjects], t=0.45)
@@ -395,10 +399,7 @@ class Conta(Scene):
         s.r(*[FadeOut(m) for m in s.mobjects if m is not t], t=0.35)
         # duas pessoas de verdade: as poses vêm do jogo, quadro a quadro (scripts/movimentos/duplas.py)
         PA = json.load(open(f"{A}/pares.json"))
-        ab = tx("abraço não é conta", 64).move_to(V(0, 0.3))
-        s.r(FadeIn(ab, scale=1.1), t=0.4)
-        s.ate("o5", d=3.00)
-        s.r(FadeOut(ab), t=0.3)
+        s.oclusao(PA["toca"])
         tt = ValueTracker(0)
         T = PA["toca"]
         mist = lambda x, y, w: (
@@ -434,6 +435,63 @@ class Conta(Scene):
         tt.clear_updaters()
         s.r(*[FadeOut(m) for m in s.mobjects if m is not tt], t=0.4)
         s.clear()
+
+    def oclusao(s, T, M=(1.0, 3.3, 5.1, 7.5)):
+        """um abraço visto de lado, como na TV: o corpo da frente esconde os braços do outro. M: segundos dentro de o5 em que cada parte entra"""
+        a, b = T[31]
+        q = (np.array(a["q"]) + np.array(b["q"])) / 2
+        e = (np.array(b["q"]) - np.array(a["q"])) * [1, 0, 1]
+        e /= np.linalg.norm(e)
+        l = np.array([-e[2], 0, e[0]])
+        if a["maD"][1] > 9:
+            a, b = b, a
+        K = 2.75
+        P = lambda p: V(float(np.dot(np.array(p) - q, l)) * K - 3.3, p[1] * K - 2.9)
+        p1 = lambda p: P(p) if p not in ([0, 0, 0], [0, 0.115, 0]) else V(0, p[1] * K)
+        tras = s.boneco(a, p1, BR, 13, VM)
+        COR = "#4a4a50"
+
+        def cheio(o):
+            g = VGroup(
+                Polygon(
+                    *[P(o[k]) for k in ("omE", "omD", "qdD", "qdE")],
+                    color=COR,
+                    fill_color=COR,
+                    fill_opacity=1,
+                    stroke_width=62,
+                    joint_type=LineJointType.ROUND,
+                )
+            )
+            for x, y, w in (
+                ("omE", "coE", 44),
+                ("coE", "maE", 36),
+                ("omD", "coD", 44),
+                ("coD", "maD", 36),
+                ("qdE", "joE", 62),
+                ("joE", "toE", 46),
+                ("qdD", "joD", 62),
+                ("joD", "toD", 46),
+                ("peito", "cab", 40),
+            ):
+                c = Line(P(o[x]), P(o[y]), color=COR, stroke_width=w)
+                c.cap_style = CapStyleType.ROUND
+                g.add(c)
+            g.add(Circle(0.36, color=COR, fill_color=COR, fill_opacity=1).move_to(P(o["cab"])))
+            return g
+
+        fr = cheio(b)
+        s.r(FadeIn(tras), t=0.45)
+        s.ate("o5", d=M[0])
+        s.r(FadeIn(fr, shift=LEFT * 1.8), t=0.7)
+        s.ate("o5", d=M[1])
+        oc = tx("oclusão", 84).move_to(V(3.3, 0.75))
+        su = tx("um corpo esconde o outro", 32, CZ).next_to(oc, DOWN, buff=0.3)
+        s.r(FadeIn(oc, scale=1.08), FadeIn(su), t=0.45)
+        s.ate("o5", d=M[2])
+        qs = VGroup(*[tx("?", 60, VM).move_to(P(a[k])) for k in ("maE", "coD")])
+        s.r(FadeIn(qs, scale=1.4), t=0.4)
+        s.ate("o5", d=M[3] - 0.35)
+        s.r(*[FadeOut(m) for m in (tras, fr, oc, su, qs)], t=0.3)
 
     # ---------- 4. pulo ----------
     def fig(s, x, y, dip, c, ar=0):
