@@ -11,7 +11,9 @@ dez = set("jo liedson carlos-tevez herrera ronaldo emerson-sheik guerrero angel-
 # nomes que separam homônimos ou encurtam
 curto = {"carlos-tevez": "Tévez", "gustavo": "Gustagol", "willian": "Willian Bigode", "willian-borges": "Willian Borges"}
 nove = {
-    r["slug"]: 1 if r["situacao"] == "confirmado" else 2 for r in csv.DictReader(open(raiz / "camisas_9.csv", encoding="utf-8"))
+    r["slug"]: 1 if r["situacao"] == "confirmado" else 2
+    for r in csv.DictReader(open(raiz / "camisas_9.csv", encoding="utf-8"))
+    if r["situacao"] != "fora"
 }
 anos, antes = {}, {}
 for r in le("silver_seculo_por_ano.csv"):
@@ -37,7 +39,7 @@ T = [
 T.sort(key=lambda j: (j["t"][0][0], j["n"]))
 (raiz / "saida").mkdir(exist_ok=True)
 (raiz / "saida/dados.js").write_text(
-    "// Um atacante por linha. t = [ano, jogos, gols, assistências]; antes = [primeiro ano, jogos, gols] até 2000; c9 = camisa 9 (1 com fonte, 2 a confirmar).\nconst T=[\n"
+    "// Um atacante por linha. t = [ano, jogos, gols, assistências]; antes = [primeiro ano, jogos, gols] até 2000; c9 = centroavante.\nconst T=[\n"
     + ",\n".join(json.dumps(j, ensure_ascii=False, separators=(",", ":")) for j in T)
     + "\n];\n",
     encoding="utf-8",

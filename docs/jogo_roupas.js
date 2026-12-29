@@ -286,7 +286,6 @@ const Roupas = (() => {
       pele: '#dba987',
       hc: '#2a1a12',
       cabelo: 'coque',
-      barba: 0.7,
       manga: [
         [0, '#f2c230'],
         [0.92, '#17171a'],

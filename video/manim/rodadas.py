@@ -2,6 +2,7 @@
 Uso: manim -r 1920,1080 --fps 30 rodadas.py Fisica | Chute | Rede"""
 
 from cenas import *
+from bola import bola
 import re
 
 A = os.path.dirname(os.path.abspath(__file__))
@@ -42,20 +43,7 @@ class Base(Scene):
         s.clear()
 
     def bola(s, r=0.3):
-        g = VGroup(Circle(r, color=BR, stroke_width=0, fill_color=BR, fill_opacity=1))
-        P = RegularPolygon(5, color="#1a1a1a", fill_color="#1a1a1a", fill_opacity=1, stroke_width=0).scale(r * 0.38)
-        g.add(P)
-        for i in range(5):
-            a = PI / 2 + i * TAU / 5
-            g.add(
-                Line(
-                    V(math.cos(a), math.sin(a)) * r * 0.38,
-                    V(math.cos(a), math.sin(a)) * r * 0.94,
-                    color="#1a1a1a",
-                    stroke_width=r * 9,
-                )
-            )
-        return g
+        return bola(r)
 
 
 class Fisica(Base):

@@ -12,6 +12,7 @@ FONTE = next((f for f in manimpango.list_fonts() if f.startswith("Archivo")), "I
 T = json.load(open(f"{A}/tempos.json"))
 FUNDO, BR, CZ, ESC, VM, VD = "#0c0c0c", "#ffffff", "#9a9a9a", "#333333", "#fb4b5f", "#4f9e57"
 config.background_color = FUNDO
+from bola import bola as _bola
 
 
 def tx(s, t=34, c=BR, p=BOLD):
@@ -240,7 +241,7 @@ class Conta(Scene):
         cab = pr0(o["cab"])
         chao = Line(V(-6.4, -2.62), V(1.4, -2.62), color=ESC, stroke_width=4)
         alvo = V(0.9, -2.45)
-        bola = Circle(0.17, color=BR, fill_color=BR, fill_opacity=1).move_to(alvo)
+        bola = _bola(0.2).move_to(alvo + UP * 0.03)
         s.r(FadeIn(t), FadeIn(b), Create(chao), FadeIn(bola), t=0.9)
         ol = DashedLine(cab + RIGHT * 0.4, alvo + UP * 0.2 + LEFT * 0.1, color=VM, stroke_width=4)
         s.r(Create(ol), t=0.8)

@@ -15,7 +15,7 @@ const SC3 = [
   {
     ids: ['a4', 'a5'],
     f: async (t, m, d) => {
-      await clip('r20_5', t, 0, 0, W, H, { ini: 3.9, v: Math.min(1.05, 9.5 / d) });
+      await clip('r20_5', t, 0, 0, W, H, { ini: 3.9, v: Math.min(1, 9.5 / d) });
       vinheta();
       tarja('Guerrero x Chelsea', 'agora', t - 0.2, { sai: 4 });
     },
@@ -139,11 +139,12 @@ const SC3 = [
     ids: ['h5'],
     cap: 'Os gols',
     f: async (t, m, d) => {
-      const v = (MARCA5[6].voo + 3.2) / d;
-      await clip('r20_6', t, 0, 0, W, H, { v });
+      const V = MARCA5[6].voo,
+        ct = Math.max(0, V + 2.1 - d) + t;
+      await clip('r20_6', ct, 0, 0, W, H, {});
       vinheta();
-      tarja('Jô, 2017', '1 a 0 no Vasco, Brasileirão', t - 0.2, { sai: 4 });
-      const u = t * v - MARCA5[6].voo;
+      tarja('Jô, 2017', '1 a 0 no Vasco, Brasileirão', t - 0.2, { sai: 3 });
+      const u = ct - V;
       if (u > -0.1 && u < 2.1) mao('mão!', 1130, 300, u + 0.1, { t: 130 });
     },
   },
@@ -474,7 +475,7 @@ const SC3 = [
     cap: '',
     f: async (t, m, d) => {
       const N = MARCA5[3].gol + 1.2;
-      await clip('r20_3', t, 0, 0, W, H, { ini: Math.max(0, N - d), v: Math.max(1, N / d) });
+      await clip('r20_3', t, 0, 0, W, H, { ini: Math.max(0, N - d) });
       vinheta();
       if (t < 4.4) tarja('Ronaldo, 2009', '3 a 1 no Santos, na Vila Belmiro', t - 0.4, { sai: 3.8 });
     },
@@ -484,6 +485,7 @@ const SC3 = [
     ids: ['j1'],
     cap: 'O que falta',
     f: async (t, m, d) => {
+      d -= 2;
       fundo();
       const z = M(1.25, 0.5, S((t - d * 0.1) / (d * 0.95)));
       const Ls = [
@@ -492,19 +494,66 @@ const SC3 = [
           'todos os gols de cada atacante',
           'elencos completos',
           'mais jogos conferidos',
-          'som',
-          'inglês',
+          'som da torcida',
+          'narração em inglês',
           'outras épocas',
           'mais fontes',
-          'rostos',
+          'rostos mais fiéis',
           'clima do estádio',
-          'mais testes',
+          'chuva e vento',
+          'assistências em vídeo',
+          'mapa de passes',
+          'gols de cabeça',
+          'gols de falta',
+          'goleiros de cada época',
+          'Cássio aprendendo mais',
+          'zagueiros que aprendem',
+          'clássicos',
+          'finais',
+          'Libertadores de 2012',
+          'futebol feminino',
+          'gols do século XX',
+          'a Democracia Corinthiana',
+          'Neo Química Arena',
+          'Pacaembu',
+          'uniformes de cada ano',
+          'comemorações',
+          'minutos em campo',
+          'gols esperados',
+          'gols por posição',
+          'pé de apoio nos lances',
+          'tecido da camisa',
+          'cabelo em movimento',
+          'sombra e luz',
+          'câmera de TV',
+          'replays',
+          'modo dois jogadores',
+          'controle de videogame',
+          'dados do Paulista',
+          'amistosos',
+          'lesões e ausências',
+          'testes com torcedores',
+          'acessibilidade',
+          'o próximo camisa 9',
         ],
         R = [];
-      /* caixas em espiral ligadas em sequência */ for (let i = 0; i < 46; i++) {
-        const r = Math.sqrt(i) * 330,
-          a = i * 2.39996 - 1.2;
-        R.push([Math.cos(a) * r * 1.25, Math.sin(a) * r * 0.72]);
+      /* caixas em espiral ligadas em sequência */ const LW = Ls.map((x) => larg(x, 44) + 70);
+      for (let i = 0; i < 46; i++) {
+        let k = 0;
+        for (; ; k += 0.12) {
+          const r = Math.sqrt(i * 0.55 + k) * 250,
+            a = i * 2.39996 - 1.2 + k * 0.35,
+            x = Math.cos(a) * r * 1.5,
+            y = Math.sin(a) * r * 0.8;
+          if (
+            Math.abs(y) < 900 &&
+            Math.abs(x) + LW[i] / 2 < 1840 &&
+            !R.some((q, j) => Math.abs(q[0] - x) < (LW[i] + LW[j]) / 2 + 34 && Math.abs(q[1] - y) < 130)
+          ) {
+            R.push([x, y]);
+            break;
+          }
+        }
       }
       const Q = (i) => (i < 3 ? d * [0.5, 0.64, 0.74][i] : i === 0 ? 0 : d * 0.74 + 0.9 + (i - 3) * 0.05);
       g.save();
@@ -620,7 +669,7 @@ const SC3 = [
       g.drawImage(I, 0, y0, w, hh, 0, 420 + 20 * (1 - e), W, (hh * W) / w);
       g.globalAlpha = 1;
       tit('Um protótipo simples', 960, 300, t, { tam: 130, al: 'center', vel: 24 });
-      tx('fruto da curiosidade de quem ama futebol e o clube', 960, 900, {
+      tx('Fruto da curiosidade de quem ama futebol e o clube', 960, 900, {
         t: 48,
         p: 400,
         al: 'center',

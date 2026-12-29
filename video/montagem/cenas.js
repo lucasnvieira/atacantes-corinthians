@@ -1110,10 +1110,7 @@ const SC = [
     f: async (t, m, d) => {
       const mk = MARCA5[5],
         T1 = m('h2b'),
-        ct =
-          t < T1
-            ? (t * (mk.voo + 1.4)) / T1
-            : mk.festa + 0.4 + (t - T1) * Math.min(1.25, (nq('r20_5') / 30 - mk.festa - 0.5) / (d - T1));
+        ct = t < T1 ? (t * (mk.voo + 1.4)) / T1 : mk.festa + 0.4 + (t - T1);
       await clip('r20_5', ct, 0, 0, W, H, {});
       vinheta();
       tarja('Guerrero, 2012', '1 a 0 no Chelsea, final do Mundial', t - 0.2, { sai: 4 });
@@ -1130,8 +1127,7 @@ const SC = [
     cap: 'Os gols',
     f: async (t, m, d) => {
       const mk = MARCA5[7],
-        v = (mk.voo + 1.9) / d,
-        ct = t * v;
+        ct = t;
       await clip('r20_7', ct, 0, 0, W, H, {});
       vinheta();
       tarja('Vagner Love, 2019', '2 a 1 no São Paulo, final do Paulista', t - 0.2, { sai: 3.4 });
@@ -1148,8 +1144,7 @@ const SC = [
     cap: 'Os gols',
     f: async (t, m, d) => {
       const mk = MARCA5[9],
-        v = (mk.voo + 1.8) / d,
-        ct = t * v;
+        ct = Math.max(0, mk.voo + 1.3 - d) + t;
       await clip('r20_9', ct, 0, 0, W, H, {});
       vinheta();
       tarja('Memphis, 2025', '2 a 1 no Vasco, final da Copa do Brasil', t - 0.2, { sai: 4 });
