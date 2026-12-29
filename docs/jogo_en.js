@@ -559,8 +559,9 @@
   };
   const GOLPE = ['penalti', 'chutel', 'chute30', 'chute', 'chute', 'cabecas', 'chutel'],
     GOLS = () => Lances.DADOS.map((d, i) => ({ n: d.gol[0], i }));
-  /* Cássio só defende pênaltis. Nas outras situações do desafio entra o goleiro de um dos dez lances */
-  const golDe = () => (nFase() ? fase : q.f === 0 ? -1 : (P.gols / 3 + P.chutes.length * (treino() ? 1 : 0) + q.f) % 10 | 0),
+  /* no Desafio e no Treino o goleiro é sempre o Cássio; os outros goleiros só aparecem nas fases. O uniforme dos marcadores continua mudando (q.riv) */
+  const golDe = () => (nFase() ? fase : -1),
+    rivDe = () => (nFase() ? fase : (P.gols / 3 + P.chutes.length * (treino() ? 1 : 0) + q.f) % 10 | 0),
     golNome = () => (q.gol < 0 ? 'Cássio' : Lances.DADOS[q.gol].gol[0]),
     golChave = () => {
       if (q.gol < 0) return 'cassio';
@@ -569,6 +570,7 @@
     };
   function monta() {
     q.gol = golDe();
+    q.riv = rivDe();
     lc = null;
     saida = null;
     const alt = Roupas[jd.n].alt;
@@ -2607,7 +2609,7 @@
     }
     if (!C)
       return q.marcadores.map((m, i) => [
-        `r:${Lances.DADOS[Math.max(0, q.gol)].kit}#${3 + i}#2c18${4 + i}`,
+        `r:${Lances.DADOS[q.riv ?? Math.max(0, q.gol)].kit}#${3 + i}#2c18${4 + i}`,
         Regras.ossosMarcador(m, J ? J.t : -1),
       ]);
     const d_ = C.d,
