@@ -51,4 +51,8 @@ The plays are recreations, with approximate positions, and the faces are generic
 
 Code made with the help of AI (Claude Code). I defined the theme, guided the choices and reviewed the results.
 
+## License
+
+The code is under the [MIT license](LICENSE). It does not cover the texts, the numbers of the forwards or the third-party material listed above, which follow the licenses of each source.
+
 An educational and independent project, not affiliated with Corinthians.

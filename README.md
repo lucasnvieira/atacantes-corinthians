@@ -49,4 +49,8 @@ Os lances são recriações, com posições aproximadas, e os rostos são semelh
 
 Código feito com ajuda de IA (Claude Code). Eu defini o tema, orientei as escolhas e revisei os resultados.
 
+## Licença
+
+O código está sob a [licença MIT](LICENSE). Ela não cobre os textos, os números dos atacantes nem o material de terceiros listado acima, que seguem as licenças de cada fonte.
+
 Projeto educacional e independente, sem vínculo com o Corinthians.
