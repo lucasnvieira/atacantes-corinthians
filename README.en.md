@@ -6,7 +6,7 @@ The code of a study about Corinthians forwards since 2001, from the number on th
 
 It is a simple prototype, born from the curiosity of someone who loves football and the club. It scratches the surface of a complex subject and has a lot to improve.
 
-**[Play Camisa 9](https://lucasnvieira.github.io/atacantes-corinthians/index_en.html)**, made for computers and played with the keyboard. "Camisa 9" means "number 9 shirt". The story and the report with the numbers are not online yet.
+**[Play Camisa 9](https://lucasnvieira.github.io/atacantes-corinthians/index_en.html)**, made for computers and played with the keyboard. "Camisa 9" means "number 9 shirt". The [story and the report with the numbers](https://lucasvieira.tech/en/stories/atacantes-corinthians/) are on my site, and the [making-of video](https://youtu.be/vAwV5IHERck), in Portuguese, shows how it was all done.
 
 ## Play on your computer
 

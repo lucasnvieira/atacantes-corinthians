@@ -6,7 +6,7 @@ O código de um estudo sobre os atacantes do Corinthians desde 2001, do dado na 
 
 É um protótipo simples, fruto da curiosidade de quem ama futebol e o clube. Arranha a superfície de um assunto complexo e tem muito a melhorar.
 
-**[Jogar o Camisa 9](https://lucasnvieira.github.io/atacantes-corinthians/)**, feito para computador e jogado no teclado, em português e em inglês. A história e o relatório com os números ainda não estão no ar.
+**[Jogar o Camisa 9](https://lucasnvieira.github.io/atacantes-corinthians/)**, feito para computador e jogado no teclado, em português e em inglês. A [história e o relatório com os números](https://lucasvieira.tech/historias/atacantes-corinthians/) estão no meu site, e o [vídeo dos bastidores](https://youtu.be/vAwV5IHERck) mostra como tudo foi feito.
 
 ## Jogar no seu computador
 
