@@ -264,6 +264,8 @@ const Roupas = (() => {
       ],
       barba: 0.85,
       cheia: 1,
+      tiara: '#f4f4f2',
+      elastica: 1,
       chuteira: '#f2f2f2',
       manga: [
         [0, BR],
@@ -548,7 +550,7 @@ const Roupas = (() => {
   };
   R['Liedson@2011'] = { ...R.Liedson, rosto: {}, manga2: BR, meia2: BR, manga: [[0, BR]] };
   R['Yuri Alberto@2025'] = { ...R['Yuri Alberto'], ...R25, chuteira: '#e0436b' };
-  R['Memphis Depay@2025'] = { ...R['Memphis Depay'], ...R25, num: 10, chuteira: '#f2682c', tiara: '#161618' };
+  R['Memphis Depay@2025'] = { ...R['Memphis Depay'], ...R25, num: 10, chuteira: '#f2682c', tiara: '#161618', elastica: 0 };
   R['Jô@2017'] = { ...R['Jô'], pinta: null, lista: '#e9e9e6', meia2: BR };
   const reserva = (cor, colete, cal) => ({
     cor,

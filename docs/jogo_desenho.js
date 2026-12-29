@@ -1005,21 +1005,22 @@ const Cena = (() => {
       }
       if (r.tiara) {
         const o = na(
-          new THREE.CylinderGeometry(1, 1.015, 0.032, Math.max(14, S), 1, true),
+          new THREE.CylinderGeometry(1, 1.015, r.elastica ? 0.036 : 0.032, Math.max(14, S), 1, true),
           mat({ color: r.tiara, ...dois }, 0.9),
           0,
-          0.055,
+          r.elastica ? 0.044 : 0.055,
           0.003,
         );
         o.scale.set(0.084, 1, 0.1115);
         o.rotation.x = 0.12;
         const tr = mat({ color: r.tiara, ...dois }, 0.9);
-        for (const s of [-1, 1]) {
-          const a = na(new THREE.PlaneGeometry(0.016, 0.075), tr, s * 0.012, 0.0, -0.112);
-          a.rotation.set(0.18, 0, s * 0.22);
-          a.castShadow = false;
-        }
-        na(esfera(0.011, 8), tr, 0, 0.036, -0.108);
+        if (!r.elastica)
+          for (const s of [-1, 1]) {
+            const a = na(new THREE.PlaneGeometry(0.016, 0.075), tr, s * 0.012, 0.0, -0.112);
+            a.rotation.set(0.18, 0, s * 0.22);
+            a.castShadow = false;
+          }
+        if (!r.elastica) na(esfera(0.011, 8), tr, 0, 0.036, -0.108);
       }
       if (cab === 'capacete') {
         const o = na(

@@ -165,19 +165,18 @@
   /* ---------- estado ---------- */
   let W = 1,
     H = 1,
-    esc = guarda.ler('jogador', 0) % 10,
+    esc = 0,
     modo = 'menu',
     est = '',
     te = 0,
     rel = 0,
-    ctl = guarda.ler('ctl', 'arrasta'),
-    dif = guarda.ler('dif', 'normal'),
-    quem = guarda.ler('quem', 'regras'),
+    ctl = 'arrasta',
+    dif = 'normal',
+    quem = 'rede',
     serie = 0,
-    graf = guarda.ler('graf2', 'epoca'),
+    graf = 'epoca',
     jogoTipo = 'desafio',
-    fase = 0;
-  if (!DIF[dif]) dif = 'normal';
+    fase = 0; /* as opções voltam ao padrão ao recarregar a página; recordes e estrelas ficam guardados */
   let P = {},
     q,
     jd,
@@ -733,9 +732,14 @@
     pre = null;
     if (usaRede()) {
       const c = Regras.chute(jd, q, sola, D(), rnd);
-      pre = { c, k: Rede.goleiro(dif, c, P.hist, rnd, Regras) };
+      pre = { c, k: Rede.goleiro(redeNivel(), c, P.hist, rnd, Regras) };
     }
   }
+  /* no Desafio, a cada oito gols entra uma versão mais treinada do Cássio */
+  const redeNivel = () => {
+    const O = ['facil', 'normal', 'dificil'];
+    return O[Math.min(2, O.indexOf(dif) + (jogoTipo === 'desafio' ? (P.gols / 8) | 0 : 0))];
+  };
   let pre = null;
   const usaRede = () => quem === 'rede' && q.f === 0 && q.gol < 0 && !nFase() && !q.mao;
   function contato() {
@@ -1492,7 +1496,6 @@
   function ficha() {
     const j = L[esc],
       r = Roupas[j.n];
-    guarda.por('jogador', esc);
     jd = j;
     vestir(r.ano);
     $('nome').textContent = j.n;
@@ -3667,12 +3670,10 @@
   $('quem').value = quem;
   $('quem').onchange = () => {
     quem = $('quem').value;
-    guarda.por('quem', quem);
   };
   $('desafiarede').onclick = () => {
     Som.abre();
     quem = $('quem').value = 'rede';
-    guarda.por('quem', quem);
     comeca('treino', 1);
   };
   if (!DEDO) ctl = 'arrasta';
@@ -3683,14 +3684,12 @@
     r.checked = r.value === ctl;
     r.onchange = () => {
       ctl = r.value;
-      guarda.por('ctl', ctl);
     };
   }
   for (const r of document.querySelectorAll('[name=dif]')) {
     r.checked = r.value === dif;
     r.onchange = () => {
       dif = r.value;
-      guarda.por('dif', dif);
       ficha();
     };
   }
@@ -3707,7 +3706,6 @@
   $('graf').value = graf;
   $('graf').onchange = (e) => {
     graf = e.target.value;
-    guarda.por('graf2', graf);
     ficha();
   };
   $('tab').innerHTML = L.map(
