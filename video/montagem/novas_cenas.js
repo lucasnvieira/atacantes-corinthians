@@ -1,3 +1,10 @@
+/* a cobrança continua na tela enquanto a voz diz que ele aprendeu sozinho; depois entra a rede */
+const PEN = () => 1.11;
+/* duração de h7 */ async function cobranca(t) {
+  await clip('r20_pen', t, 0, 0, W, H, { ini: 1.2, z: 1.3, cx: 0.5, cy: 0.4 });
+  vinheta();
+  tarja('Cássio', 'o goleiro do jogo', t - 0.5);
+}
 /* cenas da versão 3. Cada uma troca a cena antiga de mesmo id */
 const CORP = { D: VE, E: '#fff', C: '#ffb3bb' };
 const cont = (ns, x, y, w, cor, a, t0, t) =>
@@ -152,9 +159,7 @@ const SC3 = [
     ids: ['h7'],
     cap: 'O goleiro',
     f: async (t, m, d) => {
-      await clip('r20_pen', t, 0, 0, W, H, { v: 4.1 / d, z: 1.3, cx: 0.5, cy: 0.4 });
-      vinheta();
-      tarja('Cássio', 'só nos pênaltis', t - 0.8);
+      await cobranca(t);
     },
   },
   /* rodadas: o que mudou e o resultado dos testes */
@@ -280,7 +285,8 @@ const SC3 = [
     ids: ['r1', 'r2', 'r3', 'r4'],
     cap: 'O goleiro',
     f: async (t) => {
-      await clip('mr', t);
+      if (t < 1.74) await cobranca(t + PEN());
+      else await clip('mr', t);
     },
   },
   {
