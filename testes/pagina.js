@@ -5,7 +5,13 @@ const http = require('http'),
   fs = require('fs'),
   path = require('path');
 const D = path.resolve(process.argv[2]);
-const tipo = { '.html': 'text/html', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
+const tipo = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.jpg': 'image/jpeg',
+  '.woff2': 'font/woff2',
+  '.svg': 'image/svg+xml',
+};
 
 const s = http.createServer((q, r) => {
   let u = decodeURIComponent(q.url.split(/[?#]/)[0]);

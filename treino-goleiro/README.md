@@ -47,6 +47,8 @@ Os parâmetros de `treina.js` são: rodadas, pênaltis por rodada, processos e a
 
 O batedor é simulado, então 34% não é uma previsão para goleiros de verdade. A rede só conhece este gol, esta bola e estes batedores.
 
+Depois do salto, a mão corrige parte do caminho (55% da distância, no máximo 0,60 m para o lado e 0,45 m na altura) pela posição real da bola, sem erro de visão. Sem essa ajuda, a rede da rodada 240 defende 26%, e não 34%.
+
 ## Créditos
 
 Parte dos movimentos vem do [Google Research Football](https://github.com/google-research/football), que usa as animações do Gameplay Football, em domínio público. A corrida e o chute do pênalti vêm do [acervo de movimentos da Carnegie Mellon](http://mocap.cs.cmu.edu/), criado com apoio da NSF (EIA-0196217).
