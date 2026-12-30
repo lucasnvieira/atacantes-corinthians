@@ -495,7 +495,7 @@
         const v = SILHUETAS.v[k];
         $('fsil').innerHTML = Q.map(
           (q, i) =>
-            `<figure><svg viewBox="0 0 136 128" role="img" aria-label="Silhuetas sobrepostas, ${q}"><path class="tv" d="${SILHUETAS.tv[i]}" fill-rule="evenodd"/><path class="bo" d="${v.d[i]}" fill-rule="evenodd"/></svg><figcaption><b>${v.n[i]}%</b>${q}</figcaption></figure>`,
+            `<figure><svg viewBox="0 0 136 128" role="img" aria-label="Overlaid silhouettes, ${q}"><path class="tv" d="${SILHUETAS.tv[i]}" fill-rule="evenodd"/><path class="bo" d="${v.d[i]}" fill-rule="evenodd"/></svg><figcaption><b>${v.n[i]}%</b>${q}</figcaption></figure>`,
         ).join('');
         $('tsil').innerHTML =
           `<b>${Math.round(v.n.reduce((a, b) => a + b, 0) / 4)}% overlap, on the average of four penalties.</b> ${TX[k]}`;
